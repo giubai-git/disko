@@ -1,5 +1,6 @@
 {
   config,
+  options,
   lib,
   pkgs,
   extendModules,
@@ -134,6 +135,15 @@ in
         description = "QEMU image format to use for the disk images";
         default = "raw";
       };
+
+      useVirtualDevices = lib.mkOption {
+        type = lib.types.bool;
+        description = ''
+          Replace device names with ones usable in VMs. Ex: `/dev/vda`.
+          Disable this if the disk image is for use on real hardware.
+        '';
+        default = true;
+      };
     };
 
     memSize = lib.mkOption {
@@ -261,6 +271,7 @@ in
       makeTest = import "${modulesPath}/../tests/make-test-python.nix";
       eval-config = import "${modulesPath}/../lib/eval-config.nix";
       qemu-common = import "${modulesPath}/../lib/qemu-common.nix";
+      canToggleSystemdInitrd = diskoLib.systemdInitrdToggleable options;
     };
 
     system.build =
