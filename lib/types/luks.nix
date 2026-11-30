@@ -388,7 +388,7 @@ in
         ])
         # FIDO2 unlock requires systemd stage 1. NixOS 26.11+ always uses it and has removed the option,
         # so only define it where it can still be toggled.
-        ++ (lib.optional (config.initrdUnlock && config.enrollFido2 && globals.canToggleSystemdInitrd) {
+        ++ (lib.optional (config.initrdUnlock && config.enrollFido2 && config.enrollTpm2 && globals.canToggleSystemdInitrd) {
           boot.initrd.systemd.enable = true;
         })
         ++ (lib.optional (config.content != null) config.content._config);
